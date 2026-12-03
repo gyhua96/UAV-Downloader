@@ -11,6 +11,10 @@ from uav_downloader.sites.jabletv import JableTVBrowser
 from uav_downloader.sites.missav import MissAVBrowser
 from uav_downloader.sites.supjav import SupJavBrowser
 from uav_downloader.sites.huangguo import HuangguoBrowser
+from uav_downloader.sites.hohoj import HohoJBrowser
+from uav_downloader.sites.memojav import MemoJavBrowser
+from uav_downloader.sites.kanav import KanAVBrowser
+from uav_downloader.sites.avtoday import AvTodayBrowser
 from uav_downloader.sites.hanime1 import (
     HANIME1_FILTER_DATES,
     HANIME1_FILTER_DURATIONS,
@@ -259,6 +263,50 @@ HUANGGUO_GROUPS = [
     ]),
 ]
 
+HOHOJ_GROUPS = [
+    _group('feeds', 'Feeds', [
+        _target('feed:latest', '最近更新', 'https://hohoj.tv/search?type=all&order=latest'),
+    ]),
+    _group('categories', 'Categories', [
+        _target('category:chinese-subtitle', '中文字幕', 'https://hohoj.tv/search?type=chinese'),
+        _target('category:uncensored', '無碼', 'https://hohoj.tv/search?type=uncensored'),
+        _target('category:censored', '有碼', 'https://hohoj.tv/search?type=censored&order=latest'),
+        _target('category:europe', '歐美', 'https://hohoj.tv/search?type=europe'),
+    ]),
+]
+
+MEMOJAV_GROUPS = [
+    _group('feeds', 'Feeds', [
+        _target('feed:latest', '最新影片', 'https://memojav.org/video/'),
+        _target('feed:best', '精選影片', 'https://memojav.org/best/'),
+    ]),
+]
+
+KANAV_GROUPS = [
+    _group('categories', 'Categories', [
+        _target('category:chinese-subtitle', '中文字幕', 'https://kanav.ad/index.php/vod/type/id/1.html'),
+        _target('category:censored', '日韓有碼', 'https://kanav.ad/index.php/vod/type/id/2.html'),
+        _target('category:uncensored', '日韓無碼', 'https://kanav.ad/index.php/vod/type/id/3.html'),
+        _target('category:chinese-av', '國產AV', 'https://kanav.ad/index.php/vod/type/id/4.html'),
+        _target('category:amateur-leak', '流出自拍', 'https://kanav.ad/index.php/vod/type/id/22.html'),
+        _target('category:anime', '動漫番劇', 'https://kanav.ad/index.php/vod/type/id/20.html'),
+    ]),
+]
+
+AVTODAY_GROUPS = [
+    _group('feeds', 'Feeds', [
+        _target('feed:latest', '最新影片', 'https://avtoday.io/en/new.html'),
+        _target('feed:hot', '熱門影片', 'https://avtoday.io/en/hot.html'),
+    ]),
+    _group('categories', 'Categories', [
+        _target('category:uncensored', '無碼影片', 'https://avtoday.io/en/no-mosaic.html'),
+        _target(
+            'category:chinese-subtitle', '中文字幕',
+            'https://avtoday.io/en/catalog/%E4%B8%AD%E6%96%87%E5%AD%97%E5%B9%95.html',
+        ),
+    ]),
+]
+
 
 SITES = {
     'JableTV': {'browser': JableTVBrowser, 'groups': JABLE_GROUPS},
@@ -266,6 +314,10 @@ SITES = {
     'SupJav': {'browser': SupJavBrowser, 'groups': SUPJAV_GROUPS},
     'Hanime1': {'browser': Hanime1Browser, 'groups': HANIME1_GROUPS},
     'Huangguo': {'browser': HuangguoBrowser, 'groups': HUANGGUO_GROUPS},
+    'HohoJ': {'browser': HohoJBrowser, 'groups': HOHOJ_GROUPS},
+    'MemoJav': {'browser': MemoJavBrowser, 'groups': MEMOJAV_GROUPS},
+    'KanAV': {'browser': KanAVBrowser, 'groups': KANAV_GROUPS},
+    'AvToday': {'browser': AvTodayBrowser, 'groups': AVTODAY_GROUPS},
 }
 
 

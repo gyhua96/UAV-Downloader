@@ -120,6 +120,14 @@ def site_name(url: str) -> str:
         return 'Hanime1'
     if host in {'huangguoai.com', 'www.huangguoai.com'}:
         return 'Huangguo'
+    if host in {'hohoj.tv', 'www.hohoj.tv'}:
+        return 'HohoJ'
+    if host in {'memojav.org', 'www.memojav.org', 'memojav.com', 'www.memojav.com'}:
+        return 'MemoJav'
+    if host in {'kanav.ad', 'www.kanav.ad', 'kanav.info', 'www.kanav.info'}:
+        return 'KanAV'
+    if host in {'avtoday.io', 'www.avtoday.io'}:
+        return 'AvToday'
     return host or 'Local'
 
 

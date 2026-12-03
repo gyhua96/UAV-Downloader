@@ -22,9 +22,23 @@ SOURCE_PRIORITY = {
     'SupJav': 2,
     'Hanime1': 3,
     'Huangguo': 4,
+    'MemoJav': 5,
+    'KanAV': 6,
+    'HohoJ': 7,
+    'AvToday': 8,
 }
 
 _HUANGGUO_HOSTS = frozenset({'huangguoai.com', 'www.huangguoai.com'})
+_TRUSTED_HOHOJ_HOSTS = frozenset({'hohoj.tv', 'www.hohoj.tv'})
+_TRUSTED_MEMOJAV_HOSTS = frozenset({
+    'memojav.org', 'www.memojav.org',
+    'memojav.com', 'www.memojav.com',
+})
+_TRUSTED_KANAV_HOSTS = frozenset({
+    'kanav.ad', 'www.kanav.ad',
+    'kanav.info', 'www.kanav.info',
+})
+_TRUSTED_AVTODAY_HOSTS = frozenset({'avtoday.io', 'www.avtoday.io'})
 
 # These tokens are deliberately closed and small because they are persisted by
 # the UAV Browser queue. They mean that the source version itself already carries
@@ -97,6 +111,14 @@ def site_from_url(url: str) -> str:
         return 'Hanime1'
     if host in _HUANGGUO_HOSTS:
         return 'Huangguo'
+    if host in _TRUSTED_HOHOJ_HOSTS:
+        return 'HohoJ'
+    if host in _TRUSTED_MEMOJAV_HOSTS:
+        return 'MemoJav'
+    if host in _TRUSTED_KANAV_HOSTS:
+        return 'KanAV'
+    if host in _TRUSTED_AVTODAY_HOSTS:
+        return 'AvToday'
     return ''
 
 

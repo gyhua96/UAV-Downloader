@@ -1608,7 +1608,7 @@ class SmallToolWorker:
                             self._parse_relative_date(rel_text)
                             if site_name == 'Hanime1'
                             else self._parse_huangguo_listing_date(rel_text)
-                            if site_name == 'Huangguo'
+                            if site_name in ('Huangguo', 'AvToday')
                             else self._parse_supjav_listing_date(rel_text))
                         if site_name == 'Hanime1' and video_dt is None:
                             video_dt, rel_text = self._fetch_hanime1_video_date(

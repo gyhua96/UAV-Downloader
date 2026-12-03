@@ -37,9 +37,14 @@ def validate_job(raw):
                      and '//' not in parsed.path)
         if parsed.query:
             query = parse_qs(parsed.query, keep_blank_values=True)
-            canonical = canonical and parsed.hostname in {'hanime1.me', 'www.hanime1.me'}
-            canonical = canonical and set(query) == {'v'} and len(query['v']) == 1
-            canonical = canonical and bool(re.fullmatch(r'[0-9]+', query['v'][0]))
+            if parsed.hostname in {'hanime1.me', 'www.hanime1.me'}:
+                canonical = (canonical and set(query) == {'v'} and len(query['v']) == 1
+                             and bool(re.fullmatch(r'[0-9]+', query['v'][0])))
+            elif parsed.hostname in {'hohoj.tv', 'www.hohoj.tv'}:
+                canonical = (canonical and set(query) == {'id'} and len(query['id']) == 1
+                             and bool(re.fullmatch(r'[1-9][0-9]*', query['id'][0])))
+            else:
+                canonical = False
         safe = (parsed.scheme == 'https' and not parsed.username and not parsed.password
                 and parsed.port in (None, 443) and not parsed.fragment and canonical)
         cls = sites.validate_url(url) if safe else None
@@ -49,7 +54,11 @@ def validate_job(raw):
         host_allowed = host in MISSAV_VIDEO_HOSTS or host in (
             'jable.tv', 'fs1.app', 'jablet.com', 'jablet.tv', 'supjav.com',
             'hanime1.me', 'www.hanime1.me',
-            'huangguoai.com', 'www.huangguoai.com')
+            'huangguoai.com', 'www.huangguoai.com',
+            'hohoj.tv', 'www.hohoj.tv',
+            'memojav.org', 'www.memojav.org', 'memojav.com', 'www.memojav.com',
+            'kanav.ad', 'www.kanav.ad', 'kanav.info', 'www.kanav.info',
+            'avtoday.io', 'www.avtoday.io')
     except (ValueError, TypeError):
         allowed = host_allowed = False
     if not allowed or not host_allowed:

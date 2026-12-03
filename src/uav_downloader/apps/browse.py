@@ -39,6 +39,10 @@ from uav_downloader.core.partial_export import (
 )
 from uav_downloader.sites.supjav import SupJavBrowser
 from uav_downloader.sites.huangguo import HuangguoBrowser
+from uav_downloader.sites.hohoj import HohoJBrowser
+from uav_downloader.sites.memojav import MemoJavBrowser
+from uav_downloader.sites.kanav import KanAVBrowser
+from uav_downloader.sites.avtoday import AvTodayBrowser
 from uav_downloader.sites.hanime1 import (
     HANIME1_FILTER_TAG_GROUPS,
     Hanime1Browser,
@@ -119,6 +123,10 @@ SITES = {
     'SupJav': {'browser': SupJavBrowser},
     'Hanime1': {'browser': Hanime1Browser},
     'Huangguo': {'browser': HuangguoBrowser},
+    'HohoJ': {'browser': HohoJBrowser},
+    'MemoJav': {'browser': MemoJavBrowser},
+    'KanAV': {'browser': KanAVBrowser},
+    'AvToday': {'browser': AvTodayBrowser},
 }
 
 
@@ -4367,6 +4375,14 @@ class ModernApp(ctk.CTk):
             return
         elif self._site_key == 'Huangguo':
             self._current_base_url = HuangguoBrowser.search_url(q)
+        elif self._site_key == 'HohoJ':
+            self._current_base_url = HohoJBrowser.search_url(q)
+        elif self._site_key == 'MemoJav':
+            self._current_base_url = MemoJavBrowser.search_url(q)
+        elif self._site_key == 'KanAV':
+            self._current_base_url = KanAVBrowser.search_url(q)
+        elif self._site_key == 'AvToday':
+            self._current_base_url = AvTodayBrowser.search_url(q)
         else:
             lang = T('missav_lang')
             eq = quote(q, safe='')
@@ -4721,7 +4737,11 @@ class ModernApp(ctk.CTk):
 
     def _is_listing_url(self, url: str) -> bool:
         """Check if URL is a supported listing/category/actress page."""
-        if HuangguoBrowser.is_listing_url(url):
+        if (HuangguoBrowser.is_listing_url(url)
+                or HohoJBrowser.is_listing_url(url)
+                or MemoJavBrowser.is_listing_url(url)
+                or KanAVBrowser.is_listing_url(url)
+                or AvTodayBrowser.is_listing_url(url)):
             return True
         if re.match(r'https://(?:www\.)?supjav\.com/(?:(?:zh|ja)/)?\d+\.html$', url):
             return False
@@ -4742,6 +4762,10 @@ class ModernApp(ctk.CTk):
         is_supjav = bool(re.match(r'https://(?:www\.)?supjav\.com/', url))
         is_hanime1 = bool(re.match(r'https://(?:www\.)?hanime1\.me/', url))
         is_huangguo = HuangguoBrowser.is_listing_url(url)
+        is_hohoj = HohoJBrowser.is_listing_url(url)
+        is_memojav = MemoJavBrowser.is_listing_url(url)
+        is_kanav = KanAVBrowser.is_listing_url(url)
+        is_avtoday = AvTodayBrowser.is_listing_url(url)
         epoch = self._dlmgr._cancel_epoch
         fingerprints = set()
         reason = ''
@@ -4770,6 +4794,18 @@ class ModernApp(ctk.CTk):
                 elif is_huangguo:
                     page_url = HuangguoBrowser.page_url(url, page)
                     videos = HuangguoBrowser.fetch_page(page_url, cancel_check=_cancelled)
+                elif is_hohoj:
+                    page_url = HohoJBrowser.page_url(url, page)
+                    videos = HohoJBrowser.fetch_page(page_url)
+                elif is_memojav:
+                    page_url = MemoJavBrowser.page_url(url, page)
+                    videos = MemoJavBrowser.fetch_page(page_url)
+                elif is_kanav:
+                    page_url = KanAVBrowser.page_url(url, page)
+                    videos = KanAVBrowser.fetch_page(page_url)
+                elif is_avtoday:
+                    page_url = AvTodayBrowser.page_url(url, page)
+                    videos = AvTodayBrowser.fetch_page(page_url)
                 else:
                     page_url = MissAVBrowser.page_url(url, page)
                     videos = MissAVBrowser.fetch_page(page_url)
@@ -4812,6 +4848,10 @@ class ModernApp(ctk.CTk):
                         else 'SupJav' if is_supjav
                         else 'Hanime1' if is_hanime1
                         else 'Huangguo' if is_huangguo
+                        else 'HohoJ' if is_hohoj
+                        else 'MemoJav' if is_memojav
+                        else 'KanAV' if is_kanav
+                        else 'AvToday' if is_avtoday
                         else 'MissAV')
                     candidate['_source_listing_url'] = url
                     self._dlmgr.add_item(

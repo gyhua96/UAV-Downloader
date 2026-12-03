@@ -16,6 +16,10 @@ MIRRORS = {
     'missav': ['missav.ai', 'missav.ws', 'missav123.com', 'missav.live'],
     'jable':  ['jable.tv', 'fs1.app'],
     'supjav': ['supjav.com'],
+    'hohoj': ['hohoj.tv'],
+    'memojav': ['memojav.org', 'memojav.com'],
+    'kanav': ['kanav.ad', 'kanav.info'],
+    'avtoday': ['avtoday.io'],
 }
 
 # Cloudflare answers bursts of supjav.com searches with an HTTP 429 challenge

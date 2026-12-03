@@ -47,7 +47,17 @@ _RELEASE_ASSETS = {
     ),
 }
 
-FEATURED_SITES = ("JableTV", "MissAV", "SupJav", "Hanime1", "Huangguo")
+FEATURED_SITES = (
+    "JableTV",
+    "MissAV",
+    "SupJav",
+    "Hanime1",
+    "Huangguo",
+    "HohoJ",
+    "MemoJav",
+    "KanAV",
+    "AvToday",
+)
 
 
 def release_asset_candidates(channel: str) -> tuple[str, ...]:

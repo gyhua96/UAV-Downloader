@@ -11,15 +11,19 @@ def get_parser():
     parser = argparse.ArgumentParser(
         description=(
             "UAV Downloader — JableTV, MissAV, SupJav, "
-            "Hanime1 and Huangguo"
+            "Hanime1, Huangguo, HohoJ, MemoJav, KanAV and AvToday"
         )
     )
     # store_true, not type=bool: argparse's bool("False") is truthy, so `--nogui False`
     # would wrongly enable it. store_true makes the mere presence of the flag mean True.
     parser.add_argument("--random", action='store_true',
                         help="Download a random recommended video")
-    parser.add_argument("--url", type=str, default="",
-                        help="Supported JableTV, MissAV, SupJav, Hanime1 or Huangguo video URL")
+    parser.add_argument(
+        "--url", type=str, default="",
+        help=(
+            "Supported JableTV, MissAV, SupJav, Hanime1, Huangguo, "
+            "HohoJ, MemoJav, KanAV or AvToday video URL"
+        ))
     parser.add_argument("--nogui", action='store_true',
                         help="Disable GUI mode")
     parser.add_argument(

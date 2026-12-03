@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from . import hanime1, huangguo, jabletv, missav, supjav
+from . import avtoday, hanime1, hohoj, huangguo, jabletv, kanav, memojav, missav, supjav
 from .legacy import sites_91porn, sites_javdb
 
 
@@ -13,6 +13,10 @@ FEATURED_SITE_CLASSES = (
     supjav.SiteSupJav,
     hanime1.SiteHanime1,
     huangguo.SiteHuangguo,
+    hohoj.SiteHohoJ,
+    memojav.SiteMemoJav,
+    kanav.SiteKanAV,
+    avtoday.SiteAvToday,
 )
 
 LEGACY_URL_ONLY_SITE_CLASSES = (

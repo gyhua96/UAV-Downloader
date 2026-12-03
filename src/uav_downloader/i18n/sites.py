@@ -170,6 +170,23 @@ CATEGORY_I18N = {
     'https://supjav.com/category/chinese-subtitles': {'en': 'Chinese Subtitles', 'zh': '中文字幕', 'zh-Hans': '中文字幕', 'ja': '中国語字幕'},
     'https://supjav.com/category/english-subtitles': {'en': 'English Subtitles', 'zh': '英文字幕', 'zh-Hans': '英文字幕', 'ja': '英語字幕'},
     'https://supjav.com/category/reducing-mosaic': {'en': 'Mosaic Removed', 'zh': '破壞版', 'zh-Hans': '破坏版', 'ja': 'モザイク破壊版'},
+    'https://hohoj.tv/search?type=all&order=latest': {'en': 'Latest', 'zh': '最近更新', 'zh-Hans': '最近更新', 'ja': '最新更新'},
+    'https://hohoj.tv/search?type=chinese': {'en': 'Chinese Subtitles', 'zh': '中文字幕', 'zh-Hans': '中文字幕', 'ja': '中国語字幕'},
+    'https://hohoj.tv/search?type=uncensored': {'en': 'Uncensored', 'zh': '無碼', 'zh-Hans': '无码', 'ja': '無修正'},
+    'https://hohoj.tv/search?type=censored&order=latest': {'en': 'Censored', 'zh': '有碼', 'zh-Hans': '有码', 'ja': '有修正'},
+    'https://hohoj.tv/search?type=europe': {'en': 'Western', 'zh': '歐美', 'zh-Hans': '欧美', 'ja': '欧米'},
+    'https://memojav.org/video/': {'en': 'New Videos', 'zh': '最新影片', 'zh-Hans': '最新视频', 'ja': '新着動画'},
+    'https://memojav.org/best/': {'en': 'Best Videos', 'zh': '精選影片', 'zh-Hans': '精选视频', 'ja': '人気動画'},
+    'https://kanav.ad/index.php/vod/type/id/1.html': {'en': 'Chinese Subtitles', 'zh': '中文字幕', 'zh-Hans': '中文字幕', 'ja': '中国語字幕'},
+    'https://kanav.ad/index.php/vod/type/id/2.html': {'en': 'Censored', 'zh': '日韓有碼', 'zh-Hans': '日韩有码', 'ja': '有修正'},
+    'https://kanav.ad/index.php/vod/type/id/3.html': {'en': 'Uncensored', 'zh': '日韓無碼', 'zh-Hans': '日韩无码', 'ja': '無修正'},
+    'https://kanav.ad/index.php/vod/type/id/4.html': {'en': 'Chinese AV', 'zh': '國產AV', 'zh-Hans': '国产AV', 'ja': '中華AV'},
+    'https://kanav.ad/index.php/vod/type/id/22.html': {'en': 'Leaked Amateur', 'zh': '流出自拍', 'zh-Hans': '流出自拍', 'ja': '流出・素人'},
+    'https://kanav.ad/index.php/vod/type/id/20.html': {'en': 'Anime', 'zh': '動漫番劇', 'zh-Hans': '动漫番剧', 'ja': 'アニメ'},
+    'https://avtoday.io/en/new.html': {'en': 'Latest', 'zh': '最新影片', 'zh-Hans': '最新视频', 'ja': '最新動画'},
+    'https://avtoday.io/en/hot.html': {'en': 'Popular', 'zh': '熱門影片', 'zh-Hans': '热门视频', 'ja': '人気動画'},
+    'https://avtoday.io/en/no-mosaic.html': {'en': 'Uncensored', 'zh': '無碼影片', 'zh-Hans': '无码视频', 'ja': '無修正'},
+    'https://avtoday.io/en/catalog/%E4%B8%AD%E6%96%87%E5%AD%97%E5%B9%95.html': {'en': 'Chinese Subtitles', 'zh': '中文字幕', 'zh-Hans': '中文字幕', 'ja': '中国語字幕'},
 }
 
 

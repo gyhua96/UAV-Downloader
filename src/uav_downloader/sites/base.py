@@ -113,7 +113,11 @@ def _apply_filename_template(value, dirname, url, template):
         'MissAV' if 'missav' in host else
         'JableTV' if host in {'jable.tv', 'www.jable.tv', 'fs1.app'} else
         'SupJav' if 'supjav' in host else
-        'Hanime1' if 'hanime1' in host else host
+        'Hanime1' if 'hanime1' in host else
+        'HohoJ' if host in {'hohoj.tv', 'www.hohoj.tv'} else
+        'MemoJav' if host in {'memojav.org', 'www.memojav.org', 'memojav.com', 'www.memojav.com'} else
+        'KanAV' if host in {'kanav.ad', 'www.kanav.ad', 'kanav.info', 'www.kanav.info'} else
+        'AvToday' if host in {'avtoday.io', 'www.avtoday.io'} else host
     )
     rendered = normalized.format(title=title, code=code, site=site)
     return _sanitize_filename(re.sub(r'\s+', ' ', rendered).strip())
@@ -257,8 +261,15 @@ def fetch_with_mirrors(scraper, url, site_key, validate, timeout=15, headers_fac
     if saw_transport_failure or http_failures or saw_untrusted_redirect:
         # Do not interpolate exception text, proxy endpoints, request URLs,
         # response bodies, cookies, or headers: they can contain credentials.
-        site_label = {'supjav': 'SupJav', 'missav': 'MissAV', 'jable': 'JableTV'}.get(
-            site_key, 'Site')
+        site_label = {
+            'supjav': 'SupJav',
+            'missav': 'MissAV',
+            'jable': 'JableTV',
+            'hohoj': 'HohoJ',
+            'memojav': 'MemoJav',
+            'kanav': 'KanAV',
+            'avtoday': 'AvToday',
+        }.get(site_key, 'Site')
         details = []
         if saw_transport_failure:
             details.append('Network/proxy connection failed; check the app proxy mode and endpoint')
